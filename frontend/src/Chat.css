@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+}
+
+.chat-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 16px;
+  background: #202123;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #121212;
+}
+
+.message {
+  max-width: 70%;
+  padding: 12px 16px;
+  margin: 10px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  animation: fadeIn 0.3s ease;
+}
+
+.message.user {
+  margin-left: auto;
+  background: #2f80ed;
+  color: white;
+}
+
+.message.assistant {
+  margin-right: auto;
+  background: #2a2a2a;
+}
+
+.chat-input {
+  display: flex;
+  padding: 12px;
+  background: #202123;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #2a2a2a;
+  color: white;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 12px 18px;
+  background: #2f80ed;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background: #2566c9;
+}
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  width: 260px;
+  background: #1e1e1e;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.new-chat {
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #2f80ed;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.chat-item {
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #2a2a2a;
+}
+
+.chat-item:hover {
+  background: #333;
+}
+
+.chat-item.active {
+  background: #444;
+  font-weight: bold;
+}
+.mic {
+  margin-left: 8px;
+  padding: 10px;
+  font-size: 18px;
+  background: #444;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.mic.listening {
+  background: red;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(255,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+}
+
+.typing span {
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  background: white;
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 1.4s infinite both;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0% { opacity: .2; }
+  20% { opacity: 1; }
+  100% { opacity: .2; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
